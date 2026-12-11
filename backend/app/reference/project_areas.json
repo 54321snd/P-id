@@ -1,5 +1,5 @@
 {
- "status": "Project area assignments. AREA-02 approved by user 2026-12-11.",
+ "status": "Project area assignments. AREA-02 approved by user 2026-12-11 (PID-400..407 Distillation; PID-701 Integrated Evaporation).",
  "match": "Drawing number ends with the key (job prefix not stored here)",
  "sheet_areas": {
   "PID-400": "Distillation",
@@ -9,7 +9,8 @@
   "PID-404": "Distillation",
   "PID-405": "Distillation",
   "PID-406": "Distillation",
-  "PID-407": "Distillation"
+  "PID-407": "Distillation",
+  "PID-701": "Integrated Evaporation"
  },
  "unassigned_note": "Sheets not listed (e.g. PID-6xx, PID-701) give UNKNOWN until their area is approved."
 }
