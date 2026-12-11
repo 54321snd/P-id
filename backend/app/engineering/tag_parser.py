@@ -37,7 +37,16 @@ class ParsedTag:
         return f"{self.function_code[0]}-{self.loop_number}{self.suffix or ''}"
 
     @property
+    def index_tag(self) -> str | None:
+        """Tag No for the Instrument Index: project prefix excluded (rule TAG-IDX-01)."""
+        n = self.normalized
+        if n is None or self.untagged or not self.prefix:
+            return n
+        return n[len(self.prefix):]
+
+    @property
     def normalized(self) -> str | None:
+        """The tag as drawn, in canonical spacing, including any project prefix."""
         if not self.valid_syntax:
             return None
         if self.untagged:

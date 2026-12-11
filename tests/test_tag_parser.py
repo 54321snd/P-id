@@ -50,3 +50,14 @@ def test_prefix_inconsistency_within_loop():
 def test_tag_without_optional_prefix_is_valid_and_clean():
     t = parse_tag("LIC 401")
     assert t.valid_syntax and t.prefix is None and not t.findings
+
+
+def test_index_tag_excludes_project_prefix_but_keeps_as_drawn():
+    t = parse_tag("D-TT 403A")
+    assert t.index_tag == "TT 403A"
+    assert t.normalized == "D-TT 403A" and t.prefix == "D-"
+
+
+def test_index_tag_unchanged_without_prefix_and_for_untagged():
+    assert parse_tag("LIC 401").index_tag == "LIC 401"
+    assert parse_tag("UT-VG-01").index_tag == "UT-VG-01"

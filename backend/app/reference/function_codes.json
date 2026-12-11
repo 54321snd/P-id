@@ -172,6 +172,12 @@
   "mandatory_use": "NOT MANDATORY (user 2026-12-11): tags without D- are valid. Mixed use within a loop is reported as INFO only, never as an error, and tags are kept exactly as drawn.",
   "untagged_prefix": "UT-",
   "untagged_prefix_status": "APPROVED by user 2026-12-11",
-  "mixed_use_severity": "INFO"
+  "mixed_use_severity": "INFO",
+  "index_tag_rule": {
+   "rule_id": "TAG-IDX-01",
+   "status": "APPROVED by user 2026-12-11",
+   "rule": "Index Tag No excludes project prefixes (D-). The tag as drawn is kept in lineage/evidence.",
+   "prefix_destination": "TBD (OD-02): not mapped to any of the 86 columns until approved."
+  }
  }
 }
