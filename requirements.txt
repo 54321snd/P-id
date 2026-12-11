@@ -1,4 +1,4 @@
-fastapi
-uvicorn[standard]
-pydantic
-python-dotenv
+fastapi==0.167.0
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+python-dotenv==1.2.3
