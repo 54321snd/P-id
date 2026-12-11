@@ -1,9 +1,14 @@
 from fastapi import FastAPI
 
+from backend.app.config import get_settings
+
+settings = get_settings()
+
 app = FastAPI(
-    title="P&ID Intelligent Instrument Index",
+    title=settings.app_name,
     description="AI-powered engineering instrument index platform",
-    version="0.1.0"
+    version=settings.app_version,
+    debug=bool(settings.debug),
 )
 
 
@@ -18,6 +23,7 @@ def home():
 def health_check():
     return {
         "status": "healthy",
-        "application": "PID Intelligent Instrument Index",
-        "version": "0.1.0"
+        "application": settings.app_name,
+        "version": settings.app_version,
+        "environment": settings.app_env,
     }
