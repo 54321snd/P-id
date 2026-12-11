@@ -12,5 +12,13 @@
   "PID-407": "Distillation",
   "PID-701": "Integrated Evaporation"
  },
- "unassigned_note": "Sheets not listed (e.g. PID-6xx, PID-701) give UNKNOWN until their area is approved."
+ "unknown_by_decision": {
+  "sheets": [
+   "PID-601",
+   "PID-602",
+   "PID-603"
+  ],
+  "decided": "user 2026-12-11",
+  "effect": "Area/Unit stays UNKNOWN for these sheets; QA reports it as an open data gap, not an extraction error."
+ }
 }
