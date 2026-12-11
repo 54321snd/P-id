@@ -1,0 +1,258 @@
+{
+ "source": "Instrument_Index_ISA51_Complete.xlsx (Lists, ISA_Lists)",
+ "status": "TEMPLATE - column binding TBD (OD-02)",
+ "lists": {
+  "Lists": [
+   [
+    "AI",
+    "AO",
+    "DI",
+    "DO"
+   ],
+   [
+    "DCS",
+    "PLC",
+    "SIS",
+    "F&G",
+    "BMS"
+   ],
+   [
+    "Liquid",
+    "Gas",
+    "Vapor",
+    "Steam",
+    "Slurry"
+   ],
+   [
+    "Safe",
+    "Zone 0",
+    "Zone 1",
+    "Zone 2",
+    "Zone 20",
+    "Zone 21",
+    "Zone 22"
+   ],
+   [
+    "SIL 1",
+    "SIL 2",
+    "SIL 3",
+    "SIL 4"
+   ],
+   [
+    "New",
+    "Existing",
+    "Spare",
+    "Removed"
+   ],
+   [
+    "RFQ",
+    "PO Issued",
+    "Manufacturing",
+    "Delivered",
+    "Installed",
+    "Commissioned"
+   ]
+  ],
+  "ISA_Lists": [
+   [
+    "PT",
+    "PIT",
+    "PI",
+    "PSH",
+    "PSL",
+    "PDT",
+    "DPIT",
+    "TT",
+    "TIT",
+    "TI",
+    "TSH",
+    "TSL",
+    "TE",
+    "FT",
+    "FIT",
+    "FI",
+    "FQ",
+    "FE",
+    "LT",
+    "LIT",
+    "LI",
+    "LSH",
+    "LSL",
+    "LG",
+    "AIT",
+    "AI",
+    "PH",
+    "AN",
+    "ZT",
+    "ZI",
+    "VT",
+    "VI",
+    "WT"
+   ],
+   [
+    "Pressure Transmitter",
+    "Temperature Transmitter",
+    "Flow Transmitter",
+    "Level Transmitter",
+    "Pressure Switch",
+    "Temperature Switch",
+    "Level Switch",
+    "Flow Element",
+    "Control Valve",
+    "On-Off Valve",
+    "MOV",
+    "AOV",
+    "Solenoid Valve",
+    "Analyser",
+    "Gauge",
+    "Indicator",
+    "Recorder"
+   ],
+   [
+    "DCS",
+    "PLC",
+    "SIS",
+    "ESD",
+    "F&G",
+    "BMS",
+    "SCADA"
+   ],
+   [
+    "AI",
+    "AO",
+    "DI",
+    "DO",
+    "Pulse Input",
+    "RTD",
+    "TC",
+    "HART",
+    "Modbus"
+   ],
+   [
+    "4-20 mA",
+    "4-20 mA HART",
+    "Foundation Fieldbus",
+    "Profibus PA",
+    "Profibus DP",
+    "Modbus RTU",
+    "Modbus TCP",
+    "Dry Contact",
+    "24VDC Discrete",
+    "Pulse"
+   ],
+   [
+    "Liquid",
+    "Gas",
+    "Vapor",
+    "Steam",
+    "Slurry",
+    "Solid"
+   ],
+   [
+    "Safe Area",
+    "Zone 0",
+    "Zone 1",
+    "Zone 2",
+    "Zone 20",
+    "Zone 21",
+    "Zone 22"
+   ],
+   [
+    "IIA",
+    "IIB",
+    "IIC"
+   ],
+   [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   [
+    "Ex ia",
+    "Ex ib",
+    "Ex d",
+    "Ex e",
+    "Ex p",
+    "Ex n",
+    "Ex tc"
+   ],
+   [
+    "IP54",
+    "IP55",
+    "IP65",
+    "IP66",
+    "IP67",
+    "IP68"
+   ],
+   [
+    "New",
+    "Existing",
+    "Spare",
+    "Removed",
+    "Future"
+   ],
+   [
+    "Open Loop",
+    "Closed Loop",
+    "Cascade",
+    "Ratio",
+    "Override",
+    "Split Range"
+   ],
+   [
+    "Monitoring",
+    "Control",
+    "Alarm",
+    "Trip",
+    "Interlock",
+    "Shutdown"
+   ],
+   [
+    "SIL 1",
+    "SIL 2",
+    "SIL 3",
+    "SIL 4"
+   ],
+   [
+    "Globe",
+    "Ball",
+    "Butterfly",
+    "Plug",
+    "Diaphragm",
+    "Gate",
+    "Knife Gate"
+   ],
+   [
+    "Pneumatic",
+    "Electric",
+    "Hydraulic"
+   ],
+   [
+    "FO",
+    "FC",
+    "FL"
+   ],
+   [
+    "Class II",
+    "Class III",
+    "Class IV",
+    "Class V",
+    "Class VI"
+   ],
+   [
+    "RFQ",
+    "Quoted",
+    "PO Issued",
+    "Manufacturing",
+    "FAT",
+    "Delivered",
+    "Installed",
+    "SAT",
+    "Commissioned"
+   ]
+  ]
+ }
+}

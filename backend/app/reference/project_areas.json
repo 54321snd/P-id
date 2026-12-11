@@ -1,0 +1,24 @@
+{
+ "status": "Project area assignments. AREA-02 approved by user 2026-12-11 (PID-400..407 Distillation; PID-701 Integrated Evaporation).",
+ "match": "Drawing number ends with the key (job prefix not stored here)",
+ "sheet_areas": {
+  "PID-400": "Distillation",
+  "PID-401": "Distillation",
+  "PID-402": "Distillation",
+  "PID-403": "Distillation",
+  "PID-404": "Distillation",
+  "PID-405": "Distillation",
+  "PID-406": "Distillation",
+  "PID-407": "Distillation",
+  "PID-701": "Integrated Evaporation"
+ },
+ "unknown_by_decision": {
+  "sheets": [
+   "PID-601",
+   "PID-602",
+   "PID-603"
+  ],
+  "decided": "user 2026-12-11",
+  "effect": "Area/Unit stays UNKNOWN for these sheets; QA reports it as an open data gap, not an extraction error."
+ }
+}

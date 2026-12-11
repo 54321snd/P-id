@@ -1,0 +1,27 @@
+{
+ "status": "Transcribed from the pilot drawing fluid index legend (PID-401), 2026-12-11. Project input, not ISA.",
+ "codes": {
+  "ALL": "Alcohol liquid",
+  "ALV": "Alcohol vapour",
+  "STM": "Steam",
+  "SCL": "Steam condensate",
+  "PWL": "Process water",
+  "RL": "Recycle liquid",
+  "SPL": "Spent lees liquid",
+  "FO": "Fusel oil",
+  "LFO": "Light fusel oil",
+  "HFO": "Heavy fusel oil",
+  "FOW": "Fusel oil wash",
+  "ENA": "Extra neutral alcohol",
+  "CWS": "Cooling water supply",
+  "SPW": "Spent wash liquid",
+  "SWV": "Spent wash vapour",
+  "FWL": "Fermented wash liquid",
+  "DMW": "DM water",
+  "SWS": "Process water supply",
+  "SWR": "Process water return"
+ },
+ "legend_defects": [
+  "CWS is listed twice; the second entry reads 'Cooling water return' (lines use CWR, which is not in the legend)."
+ ]
+}
