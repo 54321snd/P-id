@@ -82,3 +82,12 @@ def type_description(code: str | None) -> str | None:
 
 def mapping_field(header: str) -> dict:
     return next(f for f in mapping_register()["fields"] if f["header"] == header)
+
+
+@lru_cache
+def isa_symbols() -> dict:
+    return json.loads((_DIR / "isa51_symbols.json").read_text())
+
+
+def isa_symbol(name: str) -> dict | None:
+    return isa_symbols()["symbols"].get(name)

@@ -31,6 +31,7 @@ class InstrumentRecord:
     tag_as_drawn: str
     bubble_id: str
     fields: dict[str, FieldValue]  # keyed by header
+    symbol: str = "INSTRUMENT_BUBBLE"
 
 
 @dataclass
@@ -50,6 +51,8 @@ class Candidate:
     bbox: tuple
     line_numbers: list[str]
     line_labels: dict[str, list[LineLabel]]  # line number -> all decoded labels for it on the sheet
+    symbol: str = "INSTRUMENT_BUBBLE"
+    line_notes: list[str] = field(default_factory=list)
 
 
 def _status_to_disp(status: str) -> D:
@@ -71,7 +74,7 @@ def _from_labels(line: str | None, labels: list[LineLabel], attr: str, rule: str
 
 def map_candidate(c: Candidate, sheet: SheetFacts) -> InstrumentRecord:
     t = parse_tag(c.tag)
-    ev = [f"bubble {c.bubble_id} bbox {tuple(round(v, 1) for v in c.bbox)} read '{c.tag}' conf {c.confidence}"]
+    ev = [f"{c.symbol} {c.bubble_id} bbox {tuple(round(v, 1) for v in c.bbox)} read '{c.tag}' conf {c.confidence}"]
     low = c.confidence < REVIEW_BELOW
     tag_disp = D.CONFLICT if low else D.POPULATED
     note = ["OCR readings disagree; confidence below review threshold"] if low else []
@@ -97,11 +100,11 @@ def map_candidate(c: Candidate, sheet: SheetFacts) -> InstrumentRecord:
                                               [f"connection reaches several lines: {c.line_numbers}"])
     else:
         line = None
-        out["Line/Equipment No"] = FieldValue(None, D.UNKNOWN, ["MAP-LINE"], ev,
+        out["Line/Equipment No"] = FieldValue(None, D.UNKNOWN, ["MAP-LINE"], ev, c.line_notes or
                                               ["no drawn connection to a labelled line traced (equipment or instrument-to-instrument links not yet traced)"])
     labels = c.line_labels.get(line, []) if line else []
     out["Line Size"] = _from_labels(line, labels, "size", "MAP-SIZE")
     out["Piping Class"] = _from_labels(line, labels, "moc", "MAP-CLASS")
     out["Fluid"] = _from_labels(line, labels, "fluid", "MAP-FLUID")
     out["Tag Status"] = FieldValue("New", D.POPULATED, ["MAP-STATUS"])
-    return InstrumentRecord(c.tag, c.bubble_id, out)
+    return InstrumentRecord(c.tag, c.bubble_id, out, c.symbol)

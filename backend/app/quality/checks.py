@@ -4,10 +4,30 @@ from collections import Counter
 from backend.app.contracts.models import FieldDisposition as D, Issue, IssueCategory as C, RecommendedAction as A, Severity as S
 from backend.app.engineering.mapper import InstrumentRecord
 from backend.app.engineering.tag_parser import parse_tag, prefix_consistency
+from backend.app.reference.registry import isa_symbol
+
+
+def symbol_code_mismatch(symbol: str, function_code: str | None) -> str | None:
+    """ISA 5.1 symbol vs function code consistency (QA-SYM-01)."""
+    spec = isa_symbol(symbol)
+    if not spec or not function_code:
+        return None
+    codes = spec.get("expected_function_codes")
+    suffixes = spec.get("expected_function_suffix")
+    if codes and function_code not in codes:
+        return f"{function_code} drawn as {symbol}; ISA 5.1 symbol expects {codes}"
+    if suffixes and not function_code.endswith(tuple(suffixes)):
+        return f"{function_code} drawn as {symbol}; expected a code ending in {suffixes}"
+    return None
 
 
 def run_checks(records: list[InstrumentRecord], unreadable: list[dict]) -> list[Issue]:
     issues: list[Issue] = []
+    for r in records:
+        m = symbol_code_mismatch(r.symbol, r.fields["ISA Function"].value)
+        if m:
+            issues.append(Issue(severity=S.MAJOR, category=C.ENGINEERING, entity_id=f"{r.bubble_id} {r.tag_as_drawn}",
+                                field_id="ISA Function", rule_id="QA-SYM-01", description=m))
     tags = Counter(r.fields["Tag No"].value for r in records if r.fields["Tag No"].value)
     for tag, n in tags.items():
         if n > 1:
@@ -25,7 +45,7 @@ def run_checks(records: list[InstrumentRecord], unreadable: list[dict]) -> list[
                                 field_id=", ".join(headers), rule_id="QA-CONFLICT-01", description=cause,
                                 recommended_action=A.REVIEW))
         source_notes = {n for fv in r.fields.values() for n in fv.notes
-                        if n.startswith(("FLUID_CODE_NOT_IN_INDEX", "LINE_LABEL_INCOMPLETE", "INFO AREA"))}
+                        if n.startswith(("FLUID_CODE_NOT_IN_INDEX", "LINE_LABEL_INCOMPLETE", "INFO AREA", "LINE_ONE_END", "LINE_ENDS_DISAGREE"))}
         for n in sorted(source_notes):
             sev = S.INFO if n.startswith("INFO") else S.MINOR
             issues.append(Issue(severity=sev, category=C.SOURCE, entity_id=f"{r.bubble_id} {r.tag_as_drawn}",
