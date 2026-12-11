@@ -42,3 +42,18 @@ def untagged_prefix() -> str:
 
 def prefix_meaning(prefix: str) -> str | None:
     return function_codes()["project_prefixes"].get("meanings", {}).get(prefix)
+
+
+@lru_cache
+def project_areas() -> dict:
+    return json.loads((_DIR / "project_areas.json").read_text())
+
+
+def sheet_area(drawing_no: str | None) -> str | None:
+    if not drawing_no:
+        return None
+    d = drawing_no.strip().upper()
+    for key, area in project_areas()["sheet_areas"].items():
+        if d == key or d.endswith("-" + key):
+            return area
+    return None

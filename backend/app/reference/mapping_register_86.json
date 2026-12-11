@@ -57,17 +57,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "Tag project prefix as drawn on P&ID",
-   "precedence": "TBD",
-   "transformation": "AREA-01: D- -> 'Distillation'",
+   "source_types": "1) Tag project prefix as drawn; 2) P&ID drawing number",
+   "precedence": "AREA-01 and AREA-02 must agree; disagreement -> CONFLICT",
+   "transformation": "AREA-01: D- -> 'Distillation'; AREA-02: sheet area from project_areas.json",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
-   "blank_policy": "No prefix -> UNKNOWN (not inferred from sheet or location)",
+   "blank_policy": "Neither rule applies -> UNKNOWN",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "PARTIAL - AREA-01 approved by user 2026-12-11; other attributes TBD",
+   "status": "PARTIAL - AREA-01, AREA-02 approved by user 2026-12-11; other attributes TBD",
    "rule_ids": [
-    "AREA-01"
+    "AREA-01",
+    "AREA-02"
    ]
   },
   {
