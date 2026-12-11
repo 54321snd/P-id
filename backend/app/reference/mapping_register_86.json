@@ -57,15 +57,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Tag project prefix as drawn on P&ID",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "AREA-01: D- -> 'Distillation'",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
-   "blank_policy": "TBD",
+   "blank_policy": "No prefix -> UNKNOWN (not inferred from sheet or location)",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "PARTIAL - AREA-01 approved by user 2026-12-11; other attributes TBD",
+   "rule_ids": [
+    "AREA-01"
+   ]
   },
   {
    "field_id": "F004",

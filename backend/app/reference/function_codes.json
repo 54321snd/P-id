@@ -177,7 +177,10 @@
    "rule_id": "TAG-IDX-01",
    "status": "APPROVED by user 2026-12-11",
    "rule": "Index Tag No excludes project prefixes (D-). The tag as drawn is kept in lineage/evidence.",
-   "prefix_destination": "TBD (OD-02): not mapped to any of the 86 columns until approved."
+   "prefix_destination": "Area/Unit (F003): D- -> 'Distillation' (rule AREA-01, user 2026-12-11)"
+  },
+  "area_unit_values": {
+   "D-": "Distillation"
   }
  }
 }

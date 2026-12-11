@@ -18,6 +18,8 @@ def test_register_has_86_ordered_unique_fields():
 
 def test_register_invents_no_mapping_attributes():
     for f in mapping_register()["fields"]:
+        if f["field_id"] == "F003":  # Area/Unit: AREA-01 approved
+            continue
         for attr in ("data_type", "mandatory", "source_types", "precedence", "allowed_values_ref"):
             assert f[attr] == "TBD", (f["header"], attr)
     assert mapping_register()["template"]["approved"] is False
