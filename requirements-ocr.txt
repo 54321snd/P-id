@@ -1,0 +1,7 @@
+# Local OCR engines for Agent 2. Also needs the system package tesseract-ocr.
+# Nothing is sent to external services.
+-r requirements.txt
+opencv-python==5.1.0.95
+rapidocr_onnxruntime==1.2.3
+pytesseract==0.3.13
+pillow==13.0.0.post1

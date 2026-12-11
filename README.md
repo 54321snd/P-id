@@ -23,3 +23,26 @@ Copy `.env.example` to `.env` to override values locally.
 ```bash
 APP_ENV=testing python -m pytest -q
 ```
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `backend/app/contracts/` | Shared message contracts: task/response envelopes, issues, audit events, field dispositions |
+| `backend/app/workflow/` | Agent 1 job state machine |
+| `backend/app/reference/` | Controlled reference data: 86-column mapping register (all attributes TBD until approved), function codes, project prefixes |
+| `backend/app/engineering/` | Agent 3 deterministic rules: tag parser |
+| `backend/app/agents/pid_intelligence/` | Agent 2: bubble detection and local OCR |
+| `tools/` | Developer tools, e.g. bubble agreement scoring |
+
+## Client data
+
+Drawings, client indexes and standards PDFs never go into Git. Put them in `data/` (ignored).
+
+## Score bubble reading against a reference index
+
+```bash
+python -m tools.score_bubbles data/pilot/<drawing>.pdf data/pilot/<index>.xlsx <P&ID No> --reference-status "UNVERIFIED DRAFT"
+```
+
+Use `--reference-status VERIFIED` only when an engineer has reviewed the reference rows.

@@ -1,0 +1,40 @@
+"""Loaders for controlled reference data (mapping register, function codes)."""
+import json
+from functools import lru_cache
+from pathlib import Path
+
+_DIR = Path(__file__).parent
+
+
+@lru_cache
+def mapping_register() -> dict:
+    return json.loads((_DIR / "mapping_register_86.json").read_text())
+
+
+@lru_cache
+def function_codes() -> dict:
+    return json.loads((_DIR / "function_codes.json").read_text())
+
+
+def column_headers() -> list[str]:
+    return [f["header"] for f in sorted(mapping_register()["fields"], key=lambda f: f["order"])]
+
+
+def code_status(code: str) -> str | None:
+    """Return TEMPLATE, PROJECT_EXTENSION, NON_INSTRUMENT or None if unknown."""
+    c = function_codes()
+    if code in c["template_codes"]["codes"]:
+        return "TEMPLATE"
+    if code in c["project_extensions"]["codes"]:
+        return "PROJECT_EXTENSION"
+    if code in c["non_instrument_codes"]["codes"]:
+        return "NON_INSTRUMENT"
+    return None
+
+
+def project_prefixes() -> list[str]:
+    return list(function_codes()["project_prefixes"]["prefixes"])
+
+
+def untagged_prefix() -> str:
+    return function_codes()["project_prefixes"]["untagged_prefix"]

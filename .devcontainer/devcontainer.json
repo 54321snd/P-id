@@ -1,7 +1,7 @@
 {
   "name": "P-id Backend",
   "image": "mcr.microsoft.com/devcontainers/python:3.13",
-  "postCreateCommand": "python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y tesseract-ocr && python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt -r requirements-ocr.txt",
   "forwardPorts": [8000],
   "portsAttributes": {
     "8000": {
