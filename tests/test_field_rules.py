@@ -41,4 +41,6 @@ def test_sheet_assignments():
 def test_register_records_area_rules_only_for_f003():
     fields = mapping_register()["fields"]
     assert fields[2]["rule_ids"] == ["AREA-01", "AREA-02"]
-    assert all(f.get("rule_ids") is None for f in fields if f["field_id"] != "F003")
+    approved = {f["header"] for f in fields if f.get("rule_ids")}
+    assert approved == {"Tag No", "Area/Unit", "Loop No", "ISA Function", "Instrument Type", "P&ID No", "P&ID Rev",
+                        "Line/Equipment No", "Line Size", "Piping Class", "Fluid", "Tag Status"}

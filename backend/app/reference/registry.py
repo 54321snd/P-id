@@ -57,3 +57,28 @@ def sheet_area(drawing_no: str | None) -> str | None:
         if d == key or d.endswith("-" + key):
             return area
     return None
+
+
+@lru_cache
+def project_fluids() -> dict:
+    return json.loads((_DIR / "project_fluids.json").read_text())
+
+
+@lru_cache
+def drawing_profile(name: str = "pilot_a1") -> dict:
+    return json.loads((_DIR / "drawing_profiles.json").read_text())["profiles"][name]
+
+
+def type_description(code: str | None) -> str | None:
+    if not code:
+        return None
+    c = function_codes()
+    for group in ("template_descriptions", "project_extensions"):
+        d = c.get(group, {}).get("codes", {}).get(code)
+        if d:
+            return d
+    return None
+
+
+def mapping_field(header: str) -> dict:
+    return next(f for f in mapping_register()["fields"] if f["header"] == header)

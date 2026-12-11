@@ -182,5 +182,37 @@
   "area_unit_values": {
    "D-": "Distillation"
   }
+ },
+ "template_descriptions": {
+  "source": "Most frequent description per code in the pilot draft index (unreviewed AI draft). User approved 'description from the function-code dictionary' 2026-12-11; wording still open to review.",
+  "codes": {
+   "FCV": "Flow control valve",
+   "FE": "Flow element (orifice)",
+   "FI": "Flow indicator",
+   "FIC": "Flow indicating controller",
+   "FQIC": "Flow totalising indicating controller",
+   "FT": "Flow transmitter",
+   "FY": "Flow I/P converter",
+   "LCV": "Level control valve",
+   "LI": "Level indicator",
+   "LIC": "Level indicating controller",
+   "LT": "Level transmitter",
+   "LY": "Level I/P converter",
+   "PCV": "Pressure control valve",
+   "PI": "Pressure indicator",
+   "PIC": "Pressure indicating controller",
+   "PSV": "Pressure safety valve",
+   "PT": "Pressure transmitter",
+   "PY": "Pressure I/P converter",
+   "TCV": "Temperature control valve",
+   "TE": "Temperature element",
+   "TI": "Temperature indicator",
+   "TIC": "Temperature indicating controller",
+   "TT": "Temperature transmitter",
+   "TY": "Temperature I/P converter",
+   "ZI": "Valve position indication",
+   "ZT": "Valve position transmitter/switch",
+   "ZY": null
+  }
  }
 }

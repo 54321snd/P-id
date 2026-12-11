@@ -38,15 +38,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Instrument bubble / tag text",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-TAG: tag as drawn, project prefix removed (TAG-IDX-01)",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-TAG"
+   ]
   },
   {
    "field_id": "F003",
@@ -80,15 +83,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Tag",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-LOOP: first function letter + '-' + loop number + suffix, e.g. T-403A",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-LOOP"
+   ]
   },
   {
    "field_id": "F005",
@@ -99,15 +105,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Tag",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-FUNC: function letters as drawn",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-FUNC"
+   ]
   },
   {
    "field_id": "F006",
@@ -118,15 +127,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Function-code dictionary",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-TYPE: description of the function code from the dictionary; no description -> UNKNOWN",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-TYPE"
+   ]
   },
   {
    "field_id": "F007",
@@ -156,15 +168,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Title block",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-DWG: drawing number as printed",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-DWG"
+   ]
   },
   {
    "field_id": "F009",
@@ -175,15 +190,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Title block revision table",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-REV: latest revision; revision column and REV box must agree, else CONFLICT",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-REV"
+   ]
   },
   {
    "field_id": "F010",
@@ -194,15 +212,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Line label of the line the instrument connects to",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-LINE: line number as drawn, only for a traced drawn connection; proximity alone is not used",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-LINE"
+   ]
   },
   {
    "field_id": "F011",
@@ -213,15 +234,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Line label",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-SIZE: second field of the line label",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-SIZE"
+   ]
   },
   {
    "field_id": "F012",
@@ -232,15 +256,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Line label",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-CLASS: MOC code field of the line label (user-approved; may differ from piping class proper)",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-CLASS"
+   ]
   },
   {
    "field_id": "F013",
@@ -251,15 +278,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Constant",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-STATUS: 'New' for every record",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-STATUS"
+   ]
   },
   {
    "field_id": "F014",
@@ -422,15 +452,18 @@
    "mandatory": "TBD",
    "allowed_values_ref": "TBD",
    "unit": "TBD",
-   "source_types": "TBD",
+   "source_types": "Line label + drawing fluid index",
    "precedence": "TBD",
-   "transformation": "TBD",
+   "transformation": "MAP-FLUID: fluid code expanded from the drawing fluid index; code not in index -> UNKNOWN",
    "validation_rules": "TBD",
    "safety_critical": "TBD",
    "blank_policy": "TBD",
    "evidence_required": "TBD",
    "approval_owner": "TBD",
-   "status": "TBD"
+   "status": "APPROVED by user 2026-12-11",
+   "rule_ids": [
+    "MAP-FLUID"
+   ]
   },
   {
    "field_id": "F023",

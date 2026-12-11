@@ -35,6 +35,17 @@ class TesseractEngine:
         cfg = f"--psm 7 -c tessedit_char_whitelist={_WHITELIST[kind]}"
         return pytesseract.image_to_string(Image.fromarray(image), config=cfg).strip()
 
+    def read_digit(self, image: np.ndarray, erode: int = 0) -> str | None:
+        import cv2
+        import pytesseract
+        from PIL import Image
+
+        if erode:
+            image = cv2.erode(image, np.ones((erode, erode), np.uint8))
+        image = np.pad(image, 40, constant_values=255)
+        t = pytesseract.image_to_string(Image.fromarray(image), config="--psm 10 -c tessedit_char_whitelist=0123456789").strip()
+        return t if len(t) == 1 else None
+
 
 def available_engines() -> list:
     engines: list = []

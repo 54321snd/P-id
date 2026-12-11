@@ -46,3 +46,12 @@ python -m tools.score_bubbles data/pilot/<drawing>.pdf data/pilot/<index>.xlsx <
 ```
 
 Use `--reference-status VERIFIED` only when an engineer has reviewed the reference rows.
+
+## End-to-end draft run on one P&ID
+
+```bash
+python -m tools.run_pid data/pilot/<drawing>.pdf data/pilot/<out>.xlsx
+```
+
+Produces a DRAFT 86-column workbook with sheets: Instrument Index, Dispositions, Lineage, QA Issues, Manifest.
+Only columns with an approved mapping are filled; every other cell is UNKNOWN.
