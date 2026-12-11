@@ -44,4 +44,9 @@ def test_garbage_is_invalid():
 def test_prefix_inconsistency_within_loop():
     tags = [parse_tag(x) for x in ["D-LT 401", "LIC 401", "D-PT 401", "D-PI 401"]]
     findings = prefix_consistency(tags)
-    assert findings == ["PREFIX_INCONSISTENT: loop L-401 has tags with and without a project prefix"]
+    assert findings == ["INFO PREFIX_MIXED: loop L-401 has tags with and without the optional project prefix"]
+
+
+def test_tag_without_optional_prefix_is_valid_and_clean():
+    t = parse_tag("LIC 401")
+    assert t.valid_syntax and t.prefix is None and not t.findings

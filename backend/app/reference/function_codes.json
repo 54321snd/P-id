@@ -169,8 +169,9 @@
   "meanings": {
    "D-": "Distillation section code (user/project-specific)"
   },
-  "mandatory_use": "TBD (OD-03): whether every distillation-section tag must carry D-. Until decided, a loop drawn with and without D- is reported as a finding, never corrected.",
+  "mandatory_use": "NOT MANDATORY (user 2026-12-11): tags without D- are valid. Mixed use within a loop is reported as INFO only, never as an error, and tags are kept exactly as drawn.",
   "untagged_prefix": "UT-",
-  "untagged_prefix_status": "APPROVED by user 2026-12-11"
+  "untagged_prefix_status": "APPROVED by user 2026-12-11",
+  "mixed_use_severity": "INFO"
  }
 }

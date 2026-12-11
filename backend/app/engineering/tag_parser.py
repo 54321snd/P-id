@@ -81,13 +81,17 @@ def parse_tag(raw: str) -> ParsedTag:
 
 
 def prefix_consistency(tags: list[ParsedTag]) -> list[str]:
-    """Flag loops where some tags carry a project prefix and others do not."""
+    """Note loops where some tags carry a project prefix and others do not.
+
+    The prefix is optional (user decision 2026-12-11), so these are INFO notes
+    for traceability, not errors.
+    """
     by_loop: dict[str, set[str | None]] = {}
     for t in tags:
         if t.valid_syntax and not t.untagged and t.loop_key:
             by_loop.setdefault(t.loop_key, set()).add(t.prefix)
     return [
-        f"PREFIX_INCONSISTENT: loop {loop} has tags with and without a project prefix"
+        f"INFO PREFIX_MIXED: loop {loop} has tags with and without the optional project prefix"
         for loop, prefixes in sorted(by_loop.items())
         if None in prefixes and len(prefixes) > 1
     ]
