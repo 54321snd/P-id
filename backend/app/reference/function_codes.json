@@ -162,10 +162,14 @@
   "description_source": "Most frequent description for the code in the pilot draft index (unreviewed); null = not found"
  },
  "project_prefixes": {
-  "status": "PROJECT-SPECIFIC - confirmed by user 2026-12-11 as a user/project code, not ISA. Meaning and mandatory use TBD (OD-03).",
+  "status": "PROJECT-SPECIFIC, confirmed by user 2026-12-11. Not part of ISA 5.1 and never added to the ISA dictionary.",
   "prefixes": [
    "D-"
   ],
+  "meanings": {
+   "D-": "Distillation section code (user/project-specific)"
+  },
+  "mandatory_use": "TBD (OD-03): whether every distillation-section tag must carry D-. Until decided, a loop drawn with and without D- is reported as a finding, never corrected.",
   "untagged_prefix": "UT-",
   "untagged_prefix_status": "APPROVED by user 2026-12-11"
  }

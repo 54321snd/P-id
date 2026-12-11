@@ -38,3 +38,7 @@ def project_prefixes() -> list[str]:
 
 def untagged_prefix() -> str:
     return function_codes()["project_prefixes"]["untagged_prefix"]
+
+
+def prefix_meaning(prefix: str) -> str | None:
+    return function_codes()["project_prefixes"].get("meanings", {}).get(prefix)

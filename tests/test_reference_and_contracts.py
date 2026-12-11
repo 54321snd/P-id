@@ -39,3 +39,10 @@ def test_task_envelope_requires_idempotency_key():
 def test_issue_defaults():
     i = Issue(severity=Severity.MAJOR, category=IssueCategory.EXTRACTION, rule_id="R-1", description="x")
     assert i.status.value == "OPEN" and i.recommended_action.value == "REVIEW"
+
+
+def test_d_prefix_is_project_specific_not_isa():
+    from backend.app.reference.registry import code_status, prefix_meaning
+
+    assert prefix_meaning("D-") == "Distillation section code (user/project-specific)"
+    assert code_status("D") is None  # the prefix is never treated as a function code
