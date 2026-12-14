@@ -477,13 +477,10 @@ def test_sort_with_duplicate_scores():
     
     result = sort_scores(scores)
     
-    # The bug: order is non-deterministic for duplicates
-    # Run this test multiple times, it should be consistent
-    assert result[0]['score'] == 100
-    assert result[1]['score'] == 100
-    assert result[2]['score'] == 90
+    # The bug: ties are not ordered by name
+    assert [r['name'] for r in result] == ['Alice', 'Bob', 'Charlie']
 
-# Verify: Run test 10 times → fails with inconsistent ordering
+# Verify: Run test → fails against the current sort_scores (reproduces the bug)
 
 # 2. Now fix with stable sort
 def sort_scores(scores):
