@@ -48,3 +48,28 @@ def test_d_prefix_is_project_specific_not_isa():
 
     assert prefix_meaning("D-") == "Distillation section code (user/project-specific)"
     assert code_status("D") is None  # the prefix is never treated as a function code
+
+
+def test_proposed_rules_cover_the_61_open_columns_and_change_nothing():
+    import json
+    from pathlib import Path
+    ref = Path("backend/app/reference")
+    reg = {f["field_id"]: f for f in json.loads((ref / "mapping_register_86.json").read_text())["fields"]}
+    doc = json.loads((ref / "proposed_rules_61.json").read_text())
+    ids = [r["field_id"] for r in doc["rules"]]
+    assert len(ids) == 61 == len(set(ids))
+    for r in doc["rules"]:
+        assert r["status"].startswith("PROPOSED")
+        assert r["method"] in doc["methods"]
+        assert reg[r["field_id"]]["status"] == "TBD"  # proposals never mark the register approved
+
+
+def test_proposed_pid_rules_cover_the_13_other_open_columns():
+    import json
+    from pathlib import Path
+    ref = Path("backend/app/reference")
+    reg = {f["field_id"]: f for f in json.loads((ref / "mapping_register_86.json").read_text())["fields"]}
+    a = {r["field_id"] for r in json.loads((ref / "proposed_rules_61.json").read_text())["rules"]}
+    b = [r["field_id"] for r in json.loads((ref / "proposed_rules_pid_13.json").read_text())["rules"]]
+    assert len(b) == 13 == len(set(b)) and not a & set(b)
+    assert a | set(b) == {k for k, f in reg.items() if f["status"] == "TBD"}  # all 74 open columns covered

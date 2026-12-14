@@ -1,0 +1,26 @@
+{
+ "standard": "ANSI/ISA-5.1-2009",
+ "status": "Symbol reference per user directive 2026-12-11. Descriptions paraphrased; see the standard for the authoritative figures. expected_function_* lists (QA-SYM-01) are DRAFT pending user approval.",
+ "symbols": {
+  "CONTROL_VALVE_DIAPHRAGM": {
+   "isa_refs": ["Table 5.4.1 No 1 (generic two-way valve body)", "Table 5.4.2 No 1 (spring-diaphragm actuator)"],
+   "description": "Two-way control valve with spring-diaphragm actuator",
+   "signature": "bow-tie body on the process line + dome actuator on a stem, centred on the body axis",
+   "expected_function_suffix": ["CV", "V"],
+   "class": "FINAL_ELEMENT"
+  },
+  "VARIABLE_AREA_METER_WITH_VALVE": {
+   "isa_refs": ["Table 5.4.3 No 2(a) (variable area flowmeter with integral manual adjusting valve)"],
+   "description": "Variable area flowmeter (rotameter) with integral adjusting valve, tag inside the circle",
+   "signature": "small circle with a triangle formed by two tangent lines meeting at an apex",
+   "expected_function_codes": ["FI", "FICV", "FG"],
+   "class": "LOCAL_INSTRUMENT"
+  },
+  "INSTRUMENT_BUBBLE": {
+   "isa_refs": ["Table 5.1.1 (instrumentation device and function symbols)"],
+   "description": "Discrete instrument / shared display bubble",
+   "signature": "circle 12-20 pt; in a square = shared display/control (DCS)",
+   "class": "INSTRUMENT"
+  }
+ }
+}

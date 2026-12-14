@@ -1,0 +1,149 @@
+{
+ "register": "Proposed mapping rules for the 13 P&ID-readable index columns",
+ "status": "PROPOSED - not used by code until the user approves",
+ "rules": [
+  {
+   "field_id": "F001",
+   "method": "DERIVED",
+   "applies_to": "all",
+   "source_document": "index export",
+   "rule": "Sequential row number 1..n after sorting. Proposed sort: P&ID No, then Loop No, then tag. The master orders rows by process flow (manual), which cannot be reproduced automatically.",
+   "blank_policy": "never blank",
+   "rule_id": "PRP-F001",
+   "status": "PROPOSED - pending user approval",
+   "header": "Sr No"
+  },
+  {
+   "field_id": "F007",
+   "method": "PER_INSTRUMENT",
+   "applies_to": "all",
+   "source_document": "P&ID (this sheet) + engineer",
+   "rule": "Draft built only from drawn facts: '<measured variable/function> - <line no.> <from/to as drawn>' (e.g. 'Flow - 3\"-PL-2001-A3A, Feed A from T-101'). Always REVIEW; engineer wording replaces it. No invented service text.",
+   "blank_policy": "REVIEW until engineer confirms",
+   "rule_id": "PRP-F007",
+   "status": "PROPOSED - pending user approval",
+   "header": "Service Description"
+  },
+  {
+   "field_id": "F015",
+   "method": "DERIVED",
+   "applies_to": "all",
+   "source_document": "P&ID (this sheet) SIF table + signal lines",
+   "rule": "SIF initiator -> Trip; SIF final element -> Shutdown; relief valve -> Shutdown; local gauge -> Monitoring; control valve or element of a drawn control loop -> Control; other on-off valve -> Interlock; else Monitoring.",
+   "blank_policy": "never blank",
+   "rule_id": "PRP-F015",
+   "status": "PROPOSED - pending user approval",
+   "header": "Function"
+  },
+  {
+   "field_id": "F016",
+   "method": "DERIVED",
+   "applies_to": "rows with I/O",
+   "source_document": "P&ID (this sheet) SIF table + signal lines",
+   "rule": "In a SIF (initiator or final element) -> SIS; else any I/O -> DCS; no I/O (local gauge, PSV, self-acting) -> blank.",
+   "blank_policy": "BLANK_BY_RULE for no-I/O devices",
+   "rule_id": "PRP-F016",
+   "status": "PROPOSED - pending user approval",
+   "header": "Control System"
+  },
+  {
+   "field_id": "F017",
+   "method": "DERIVED",
+   "applies_to": "rows with I/O",
+   "source_document": "P&ID (this sheet) signal chains (soft tags)",
+   "rule": "Ratio station (FY with ratio) in the chain -> Ratio; controller whose set point comes from another controller, and its master -> Cascade; transmitter -> controller -> valve -> Closed Loop; trip, monitoring or on-off -> Open Loop; local gauge -> blank.",
+   "blank_policy": "BLANK_BY_RULE for local gauges",
+   "rule_id": "PRP-F017",
+   "status": "PROPOSED - pending user approval",
+   "header": "Loop Type"
+  },
+  {
+   "field_id": "F018",
+   "method": "PER_INSTRUMENT",
+   "applies_to": "TX, OT, XV joined to an interlock symbol",
+   "source_document": "P&ID (this sheet) interlock symbols (I-nnn) + signal lines",
+   "rule": "Interlock number(s) of every interlock symbol joined to the instrument by a drawn signal line; several joined with '/'. Never by proximity.",
+   "blank_policy": "BLANK_BY_RULE when no interlock symbol is joined",
+   "rule_id": "PRP-F018",
+   "status": "PROPOSED - pending user approval",
+   "header": "Interlock Ref"
+  },
+  {
+   "field_id": "F044",
+   "method": "PER_INSTRUMENT",
+   "applies_to": "TX, OT",
+   "source_document": "P&ID (this sheet) trip annotation, else alarm & trip schedule",
+   "rule": "LL trip/alarm value: from the P&ID annotation only where drawn (e.g. '< 20 rpm'); otherwise from the alarm & trip schedule.",
+   "blank_policy": "UNKNOWN until schedule issued",
+   "rule_id": "PRP-F044",
+   "status": "PROPOSED - pending user approval",
+   "header": "SP LL"
+  },
+  {
+   "field_id": "F045",
+   "method": "PER_INSTRUMENT",
+   "applies_to": "TX, OT, self-acting regulators",
+   "source_document": "P&ID (this sheet) set annotation, else alarm & trip schedule",
+   "rule": "L value: from the P&ID only where drawn (regulator set, e.g. '0.3 barg'); otherwise alarm & trip schedule. DCS alarm values are not on the P&ID.",
+   "blank_policy": "UNKNOWN until schedule issued",
+   "rule_id": "PRP-F045",
+   "status": "PROPOSED - pending user approval",
+   "header": "SP L"
+  },
+  {
+   "field_id": "F046",
+   "method": "PER_INSTRUMENT",
+   "applies_to": "TX",
+   "source_document": "alarm & trip schedule",
+   "rule": "H alarm: from the alarm & trip schedule. Not on the P&ID.",
+   "blank_policy": "UNKNOWN until schedule issued",
+   "rule_id": "PRP-F046",
+   "status": "PROPOSED - pending user approval",
+   "header": "SP H"
+  },
+  {
+   "field_id": "F047",
+   "method": "PER_INSTRUMENT",
+   "applies_to": "TX, OT, relief valves",
+   "source_document": "P&ID (this sheet) trip/set annotation, else alarm & trip schedule",
+   "rule": "HH: SIS trip values and relief set pressure from the P&ID annotation (must also match the SRS); DCS HH alarms from the schedule. Set points go on the measuring transmitter, never on a soft tag.",
+   "blank_policy": "UNKNOWN until schedule issued",
+   "rule_id": "PRP-F047",
+   "status": "PROPOSED - pending user approval",
+   "header": "SP HH"
+  },
+  {
+   "field_id": "F054",
+   "method": "DERIVED",
+   "applies_to": "CV, XV",
+   "source_document": "P&ID (this sheet) valve symbol + the sheet's own legend",
+   "rule": "Valve type from the symbol as defined in the sheet legend (here: bow-tie = globe, ball symbol = ball). ISA 5.1's bow-tie is a generic valve body, so the legend is the authority; no legend -> UNKNOWN.",
+   "blank_policy": "BLANK_BY_RULE for non-valves",
+   "rule_id": "PRP-F054",
+   "status": "PROPOSED - pending user approval",
+   "header": "Valve Type"
+  },
+  {
+   "field_id": "F058",
+   "method": "PER_INSTRUMENT",
+   "applies_to": "CV, XV",
+   "source_document": "P&ID (this sheet) text beside valve",
+   "rule": "Fail position as drawn (FC / FO / FL). Self-acting regulators -> '-'. Not drawn -> UNKNOWN.",
+   "blank_policy": "UNKNOWN when not drawn; '-' for self-acting",
+   "rule_id": "PRP-F058",
+   "status": "PROPOSED - pending user approval",
+   "header": "Fail Position"
+  },
+  {
+   "field_id": "F060",
+   "method": "PER_INSTRUMENT",
+   "applies_to": "XV; CV '-'",
+   "source_document": "P&ID (this sheet) solenoid 'S' symbol + project on-off valve standard",
+   "rule": "SOV from the drawn 'S' symbol (SOV tag = XY-{loop}); limit switches ZSO/ZSC from the project on-off valve standard because the P&ID does not draw them.",
+   "blank_policy": "BLANK_BY_RULE for non-valves",
+   "rule_id": "PRP-F060",
+   "status": "PROPOSED - pending user approval",
+   "header": "Limit Sw/SOV"
+  }
+ ]
+}
